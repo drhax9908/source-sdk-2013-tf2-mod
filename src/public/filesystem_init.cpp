@@ -706,13 +706,13 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 {
 	// First, get the Steam installation.
 	char szSteamPath[1024] = {};
-	Q_strncpy( szSteamPath, GetSteamInstallationPath(), sizeof( szSteamPath ) );
+	V_strncpy( szSteamPath, GetSteamInstallationPath(), sizeof( szSteamPath ) );
 	if( !szSteamPath || szSteamPath[0] == '\0' )
 		return nullptr;
 
 	// Second, go to the libraryfolders.vdf and look if the appid is in them.
 	char szLibraryFoldersFile[1024] = {};
-	Q_snprintf( szLibraryFoldersFile, sizeof( szLibraryFoldersFile ), "%s%s", szSteamPath, "/config/libraryfolders.vdf" );
+	V_snprintf( szLibraryFoldersFile, sizeof( szLibraryFoldersFile ), "%s%s", szSteamPath, "/config/libraryfolders.vdf" );
 	
 	// NOTE: ReadKeyValuesFile already deletes the KV if it doesn't exist
 	// read the libraryfolders.vdf file
@@ -722,7 +722,7 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 
 	// Get a string representation of the Steam AppID passed
 	char szAppID[32] = {};
-	Q_snprintf( szAppID, sizeof( szAppID ), "%d", nAppID );
+	V_snprintf( szAppID, sizeof( szAppID ), "%d", nAppID );
 
 	// Path KV
 	KeyValues *pPathKV = nullptr;
@@ -751,7 +751,7 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 	// Look for the game that this mod asked for
 	char szInstallationPath[1024] = {};
 	// copy this string over since we're gonna delete the KV
-	Q_strncpy( szInstallationPath, pPathKV->GetString(), sizeof( szInstallationPath ) );
+	V_strncpy( szInstallationPath, pPathKV->GetString(), sizeof( szInstallationPath ) );
 	// If it's empty somehow, error out
 	if( !szInstallationPath || szInstallationPath[0] == '\0' )
 	{
@@ -767,7 +767,7 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 
 	// get the appmanifest_APPID.acf file
 	char szAppManifestPath[1024] = {};
-	Q_snprintf( szAppManifestPath, sizeof( szAppManifestPath ), "%s%s%s.acf", szInstallationPath, "/steamapps/appmanifest_", szAppID );
+	V_snprintf( szAppManifestPath, sizeof( szAppManifestPath ), "%s%s%s.acf", szInstallationPath, "/steamapps/appmanifest_", szAppID );
 	// Reuse the root pointer to open the appmanifest file
 	pRootKV = ReadKeyValuesFile( szAppManifestPath );
 
@@ -785,7 +785,7 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 	// Get the game name to get it from the common dir.
 	// Again, deleting the KV after this
 	char szGameName[256] = {};
-	Q_strncpy( szGameName, pInstallDirKV->GetString(), sizeof( szGameName ) );
+	V_strncpy( szGameName, pInstallDirKV->GetString(), sizeof( szGameName ) );
 
 	if( !szGameName || szGameName[0] == '\0' )
 		return nullptr;
@@ -796,14 +796,14 @@ static const char *GetAppInstallDirNoSteam( int nAppID )
 
 	// Now that we got everything, put it all together
 	static char szAbsoluteGameDirPath[1024] = {};
-	Q_snprintf( szAbsoluteGameDirPath, sizeof( szAbsoluteGameDirPath ), "%s%s%s", szInstallationPath, "/common/", szGameName );
+	V_snprintf( szAbsoluteGameDirPath, sizeof( szAbsoluteGameDirPath ), "%s%s%s", szInstallationPath, "/common/", szGameName );
 
 	// Fix the slashes before passing it
 	V_FixDoubleSlashes( szAbsoluteGameDirPath ); 
 	V_FixSlashes( szAbsoluteGameDirPath );
 	return szAbsoluteGameDirPath;
 }
-#endif // ENGINE_DLL
+#endif // !ENGINE_DLL
 
 FSReturnCode_t FileSystem_LoadSearchPaths( CFSSearchPathsInit &initInfo )
 {
@@ -913,7 +913,7 @@ FSReturnCode_t FileSystem_LoadSearchPaths( CFSSearchPathsInit &initInfo )
 			const char *pszAppDir = GetAppInstallDirNoSteam( nAppId );
 			if( !pszAppDir || pszAppDir[0] == '\0' )
 			{
-				// Tell them to install this mod, but we don't have SteamApps here, so let them see the 
+				// Tell them to install this game, but we don't have SteamApps here, so let them see the 
 				// "no licenses error" if they don't own this game.
 				char szInstallCommand[4096] = {};
 				V_sprintf_safe( szInstallCommand, "steam://install/%d", nAppId );

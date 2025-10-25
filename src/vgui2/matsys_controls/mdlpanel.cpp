@@ -986,9 +986,9 @@ void CMDLPanel::SetupBones( MDLData_t& mdlData, matrix3x4_t* pBoneToWorld,
 	CMDL& mdl = mdlData.m_MDL;
 	CStudioHdr* pStudioHdr = mdlData.m_pStudioHdr;
 
+	float flDefaultPoseParameters[ MAXSTUDIOPOSEPARAM ];
 	if( !pflPoseParameters )
 	{
-		float flDefaultPoseParameters[ MAXSTUDIOPOSEPARAM ];
 		Studio_CalcDefaultPoseParameters( pStudioHdr, flDefaultPoseParameters, MAXSTUDIOPOSEPARAM );
 		pflPoseParameters = flDefaultPoseParameters;
 	}

@@ -1037,7 +1037,6 @@ void CMDLPanel::SetupBones( MDLData_t& mdlData, matrix3x4_t* pBoneToWorld,
 	}
 
 	boneSetup.CalcAutoplaySequences( pos, q, mdl.m_flTime, &auto_ik );
-	boneSetup.CalcBoneAdj( pos, q, pflPoseParameters );
 
 	CBoneBitList boneComputed;
 	auto_ik.SolveDependencies( pos, q, pBoneToWorld, boneComputed );
